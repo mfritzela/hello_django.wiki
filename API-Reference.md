@@ -16,7 +16,7 @@
 | **Endpoint**                                 | **GET**                                                       | **POST**                             | **PUT/PATCH**               | **DELETE**                 |
 |----------------------------------------------|---------------------------------------------------------------|--------------------------------------|-----------------------------|----------------------------|
 | /readings                                    | Show collection of readings                                   | Create a new sensor reading instance |                             |                            |
-| /readings/{id}                               | Show reading with id={id}                                     |                                      | Update reading with id={id} | Delete sensor with id={id} |
+| /readings/{id}                               | Show reading with id={id}                                     |                                      | Update reading with id={id} | Delete reading with id={id} |
 | /readings/?timestamp={YYYY-MM-DDTHH:MM}      | Show readings created at the specified datetime               |                                      |                             |                            |
 | /readings/?from_timestamp={YYYY-MM-DDTHH:MM} | Show readings created after the specified datetime            |                                      |                             |                            |
 | /readings/?ordering={ordering_field}         | Show readings ordered by one of the specified ordering fields |                                      |                             |                            |
@@ -30,7 +30,9 @@ Example: `/readings/?from_timestamp=2022-11-08&ordering=-reading__value`
 
 ## /readings/{id}
 
-Shows reading of the specified id. If a reading of the specified the id does not exist in the database a 404 error is returned.
+* **GET** = Shows reading of the specified id. If a reading of the specified the id does not exist in the database a 404 error is returned.
+* **PUT/PATCH** = Update fields of reading of the specified id.
+* **DELETE** = Delete reading of the specified id.
 
 ## URL Parameters
 ### Timestamp and From_Timestamp
