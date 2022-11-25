@@ -11,6 +11,12 @@
 | /sensors/location/{location}/readings | Show readings of sensors where location={location}   |                            |                                           |                            |
 | /sensors/{id}/readings/stats          | Show statistics of readings of sensor with id={id}   |                            |                                           |                            |
 
+## /sensors/{id}
+
+* **GET** = Shows sensor of the specified id. If a sensor of the specified the id does not exist in the database a 404 error is returned.
+* **PUT/PATCH** = Update fields of sensor of the specified id.
+* **DELETE** = Delete sensor of the specified id. (Because `on_delete` has been set to `CASCADE` when a sensor is deleted all of the readings belonging to the sensor are also deleted).
+
 # Sensor Readings
 
 | **Endpoint**                                 | **GET**                                                       | **POST**                             | **PUT/PATCH**               | **DELETE**                 |
@@ -29,7 +35,6 @@ Notes:
 Example: `/readings/?from_timestamp=2022-11-08&ordering=-reading__value`
 
 ## /readings/{id}
-
 * **GET** = Shows reading of the specified id. If a reading of the specified the id does not exist in the database a 404 error is returned.
 * **PUT/PATCH** = Update fields of reading of the specified id.
 * **DELETE** = Delete reading of the specified id.
