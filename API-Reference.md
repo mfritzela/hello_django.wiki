@@ -28,12 +28,16 @@ Notes:
 
 Example: `/readings/?from_timestamp=2022-11-08&ordering=-reading__value`
 
+## /readings/{id}
+
+Shows reading of the specified id. If a reading of the specified the id does not exist in the database a 404 error is returned.
+
 ## Timestamp and From_Timestamp
 
 Using these URL parameters the user can filter readings based on their `timestamp` attribute.
 The timestamp must be in the format `YYYY-MM-DDTHH:MM` but hours and minutes can be omitted (defaults to 00:00). So 2022-11-08 is equivalent to 2022-11-08T00:00.
-* timestamp = lists exact matches to the value given
-* from_timestamp = lists readings with timestamps greater than (>) the value given
+* **timestamp** = lists exact matches to the value given
+* **from_timestamp** = lists readings with timestamps greater than (>) the value given
 
 ## Ordering Fields
 
