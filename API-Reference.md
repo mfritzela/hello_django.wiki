@@ -1,4 +1,4 @@
-## Sensors
+# Sensors
 
 | **Endpoint**                          | **GET**                                              | **POST**                   | **PUT/PATCH**                             | **DELETE**                 |
 |---------------------------------------|------------------------------------------------------|----------------------------|-------------------------------------------|----------------------------|
@@ -11,7 +11,7 @@
 | /sensors/location/{location}/readings | Show readings of sensors where location={location}   |                            |                                           |                            |
 | /sensors/{id}/readings/stats          | Show statistics of readings of sensor with id={id}   |                            |                                           |                            |
 
-## Sensor Readings
+# Sensor Readings
 
 | **Endpoint**                                 | **GET**                                                       | **POST**                             | **PUT/PATCH**               | **DELETE**                 |
 |----------------------------------------------|---------------------------------------------------------------|--------------------------------------|-----------------------------|----------------------------|
@@ -22,13 +22,20 @@
 | /readings/?ordering={ordering_field}         | Show readings ordered by one of the specified ordering fields |                                      |                             |                            |
 
 Notes:
-1. URL parameters can be conbined to create more complex queries. 
-2. For the timestamp URL parameter, hours and minutes can be ommited (defaults to 00:00).
-3. Ordering is asceding, but can be descending by prepending a `-` to the odering field.
+1. URL parameters can be combined to create more complex queries. 
+2. For the timestamp URL parameter, hours and minutes can be omitted (defaults to 00:00).
+3. Ordering is ascending, but can be descending by prepending a `-` to the ordering field.
 
 Example: `/readings/?from_timestamp=2022-11-08&ordering=-reading__value`
 
-### Ordering Fields
+## Timestamp and From_Timestamp
+
+Using these URL parameters the user can filter readings based on their `timestamp` attribute.
+The timestamp must be in the format `YYYY-MM-DDTHH:MM` but hours and minutes can be omitted (defaults to 00:00). So 2022-11-08 is equivalent to 2022-11-08T00:00.
+* timestamp = lists exact matches to the value given
+* from_timestamp = lists readings with timestamps greater than (>) the value given
+
+## Ordering Fields
 
 * reading__value
 * timestamp
