@@ -21,6 +21,10 @@
 
 * **GET** = Shows readings of sensor with the specified id. If a sensor of the specified id does not exist it **it returns an empty list**
 
+## /sensors/type/{type}
+
+* **GET** = Lists sensors of the specified type. If the type specified is not one of the valid available types it returns an error 400 Bad Request.
+
 ***
 
 # Sensor Readings
