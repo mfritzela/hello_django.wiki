@@ -15,7 +15,7 @@
 
 * **GET** = Shows sensor of the specified id. If a sensor of the specified the id does not exist in the database a 404 error is returned.
 * **PUT/PATCH** = Update fields of sensor of the specified id.
-* **DELETE** = Delete sensor of the specified id. (Because `on_delete` has been set to `CASCADE` when a sensor is deleted all of the readings belonging to the sensor are also deleted).
+* **DELETE** = Delete sensor of the specified id. (Because `on_delete` of `SensorReadings`'s foreign key has been set to `CASCADE` when a sensor is deleted all of the readings belonging to the sensor are also deleted).
 
 # Sensor Readings
 
