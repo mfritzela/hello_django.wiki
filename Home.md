@@ -1,0 +1,19 @@
+# Welcome to the hello_django wiki!
+
+This is a test project for the implementation of a REST API using Django REST framework.
+
+## Problem Statement
+
+Development of a simple REST API which will be a reporting service for an IoT platform.<br>
+There are three types of sensors that can generate readings:
+* Humidity Sensor
+* Temperature Sensor
+* Acoustic Sensor
+
+The API should allow the following operations:
+
+1. Store information about each sensor
+2. Store a sensor reading (belonging to a specific sensor).
+3. Query the readings
+
+The responses should be returned paginated with a page size 10.
