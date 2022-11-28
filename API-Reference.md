@@ -29,6 +29,18 @@
 
 * **GET** = Shows readings of sensors of the specified type. If the type selected is not one of the valid available types **it returns an empty list**
 
+## /sensors/location/{location}
+
+* **GET**
+
+## /sensors/location/{location}/readings
+
+* **GET**
+
+## /sensors/{id}/readings/stats
+
+* **GET** = Shows statistics of readings of sensor with the specified id. The statistics returned are the average value of readings, and the minimum and maximum value.<br> Statistics can only be calculated for sensor readings of types `int` or `float` and for sensors that have at least one sensor reading. If statistics cannot be calculated an error 405 (Method Not Allowed) is returned
+
 ***
 
 # Sensor Readings
