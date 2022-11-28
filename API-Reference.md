@@ -25,6 +25,10 @@
 
 * **GET** = Lists sensors of the specified type. If the type specified is not one of the valid available types it returns an error 400 Bad Request.
 
+## /sensors/type/{type}/readings
+
+* **GET** = Shows readings of sensors of the specified type. If the type selected is not one of the valid available types **it returns an empty list**
+
 ***
 
 # Sensor Readings
